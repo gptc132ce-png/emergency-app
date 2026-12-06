@@ -1,0 +1,45 @@
+:root{--red:#d7261e;--red-d:#a91b15;--ink:#0e1a24;--muted:#56636f;--line:#d5dce2;--bg:#f3f5f7;--card:#fff;--amber:#f2a900;--blue:#1b4fd8}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 "Atkinson Hyperlegible",system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:var(--ink);color:#fff;position:sticky;top:0;z-index:1000}
+.bar strong{font-size:1.1rem}
+.calls{display:flex;gap:.4rem;flex-wrap:wrap}
+.call{display:inline-block;background:#fff;color:var(--red-d);font-weight:700;text-decoration:none;padding:.4rem .8rem;border-radius:6px;font-size:.92rem;border:0;cursor:pointer}
+.call.all{background:var(--red);color:#fff}
+.wrap{max-width:780px;margin:0 auto;padding:1rem}
+.hero{text-align:center;padding:.6rem 0 .2rem}
+.sos-big{width:min(78vw,260px);aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ef4a40,var(--red) 55%,var(--red-d));color:#fff;cursor:pointer;
+  box-shadow:0 0 0 10px rgba(215,38,30,.14),0 0 0 22px rgba(215,38,30,.07);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem}
+.sos-big span{font-size:3.6rem;font-weight:700;letter-spacing:.06em;line-height:1}
+.sos-big small{font-size:.95rem;opacity:.95}
+.sos-big:active{transform:scale(.97)}
+h1{font-size:1.9rem;line-height:1.2;margin:1rem 0 .2rem} h2{font-size:1.4rem}
+.muted{color:var(--muted);margin:.2rem 0 .8rem}
+textarea,input,select{width:100%;padding:.75rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+select{width:auto}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.7rem 0}
+.grid input:nth-child(-n+3){grid-column:span 2}
+@media(min-width:640px){.grid input:nth-child(-n+3){grid-column:span 1}.grid{grid-template-columns:repeat(3,1fr)}}
+button{font:inherit;border-radius:8px;padding:.7rem 1.1rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.danger{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.chip{margin:0 .3rem .4rem 0;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:8px;padding:.8rem 1rem;margin:.9rem 0}
+.panel.critical{border-left-color:var(--red)}
+.panel summary{cursor:pointer;font-weight:700}
+.panel ul{margin:.3rem 0 .6rem;padding-left:1.2rem}
+.panel .call{border:1.5px solid var(--red);margin:.1rem}.panel .call.all{border-color:var(--red)}
+.check{display:flex;gap:.5rem;align-items:center;margin:.5rem 0}.check input{width:auto}
+#map{height:320px;border-radius:10px;border:1px solid var(--line);margin:.6rem 0}
+.list{list-style:none;padding:0;margin:0}
+.list li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.75rem .95rem;margin:.5rem 0}
+.list .top{display:flex;justify-content:space-between;gap:.5rem}
+.list .dist{font-weight:700;white-space:nowrap;color:var(--red-d)}
+.list .acts{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
+.list .acts a{padding:.4rem .8rem;border-radius:6px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:700}
+.badge{display:inline-block;font-size:.75rem;background:#e3f4e6;color:#16531f;padding:.1rem .5rem;border-radius:99px;margin-left:.4rem}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid var(--line);padding:.4rem .6rem;text-align:left}
+@media (prefers-reduced-motion:no-preference){.sos-big{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(215,38,30,.16),0 0 0 30px rgba(215,38,30,.05)}}}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Finder</title>
+<meta name="theme-color" content="#d7261e">
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="bar">
+  <strong>Emergency Finder</strong>
+  <nav class="calls" aria-label="Emergency numbers">
+    <a href="tel:112" class="call all">112 All</a>
+    <a href="tel:108" class="call">108 Ambulance</a>
+    <a href="tel:100" class="call">100 Police</a>
+    <a href="tel:101" class="call">101 Fire</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <button id="quickSos" type="button" class="sos-big"><span>SOS</span><small>Tap to send my location</small></button>
+    <div id="sosPanel" class="panel critical" hidden></div>
+  </section>
+
+  <section id="s1" class="step">
+    <h1>What is happening?</h1>
+    <p class="muted">Type or speak in English, Tamil or Tanglish. Example: "appa ku nenju vali".</p>
+    <textarea id="situation" rows="3" placeholder="Describe the situation"></textarea>
+    <div class="row">
+      <select id="lang" aria-label="Voice language">
+        <option value="en-IN">English voice</option>
+        <option value="ta-IN">Tamil voice</option>
+      </select>
+      <button id="mic" type="button" class="ghost">Speak</button>
+      <button id="analyse" type="button" class="primary">Find help</button>
+    </div>
+    <div id="aiBox" class="panel" hidden></div>
+    <div class="quick">
+      <p class="muted">Or choose directly:</p>
+      <button data-cat="hospital" class="chip">Hospital</button>
+      <button data-cat="police" class="chip">Police</button>
+      <button data-cat="fire" class="chip">Fire station</button>
+      <button data-cat="pharmacy" class="chip">Pharmacy</button>
+    </div>
+  </section>
+
+  <details id="profile" class="panel">
+    <summary>My emergency profile (saved only on this phone)</summary>
+    <div class="grid">
+      <input id="pName" placeholder="Your name" autocomplete="name">
+      <input id="pBlood" placeholder="Blood group, e.g. B+">
+      <input id="pMed" placeholder="Allergies or conditions">
+      <input id="c1Name" placeholder="Contact 1 name"><input id="c1Phone" placeholder="Contact 1 mobile" inputmode="tel">
+      <input id="c2Name" placeholder="Contact 2 name"><input id="c2Phone" placeholder="Contact 2 mobile" inputmode="tel">
+    </div>
+    <button id="saveProfile" type="button" class="primary">Save profile</button>
+    <span id="saved" class="muted"></span>
+  </details>
+
+  <section id="s2" class="step" hidden>
+    <h2>Confirm your location</h2>
+    <p id="addr" class="panel">Detecting your location...</p>
+    <div class="row">
+      <button id="confirmLoc" type="button" class="primary" disabled>Yes, search near here</button>
+      <button id="retryLoc" type="button" class="ghost">Detect again</button>
+    </div>
+    <details><summary>Enter location manually</summary>
+      <div class="row"><input id="manual" placeholder="Area, city (e.g. Perundurai, Erode)">
+      <button id="manualGo" type="button" class="ghost">Use this</button></div>
+    </details>
+  </section>
+
+  <section id="s3" class="step" hidden>
+    <h2 id="resTitle">Nearby help</h2>
+    <label class="check"><input type="checkbox" id="emerOnly"> Hospitals with emergency department only</label>
+    <div id="map" role="img" aria-label="Map of nearby services"></div>
+    <ul id="list" class="list"></ul>
+    <div class="row">
+      <button id="sos" type="button" class="danger">Share my live location (SOS)</button>
+      <button id="back" type="button" class="ghost">Change category</button>
+    </div>
+    <div id="tips" class="panel" hidden></div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{});}</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{"name":"Emergency Finder","short_name":"Emergency","start_url":"/","display":"standalone","background_color":"#f3f5f7","theme_color":"#d7261e",
+ "icons":[{"src":"/static/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}

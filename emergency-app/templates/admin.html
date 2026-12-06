@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Admin - Emergency Finder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="wrap">
+<h1>Admin dashboard</h1>
+<p class="muted">Classifier: {{ model.accuracy }}% cross-validated accuracy on {{ model.samples }} training sentences ({{ model.folds }}-fold).</p>
+<h2>Requests by category</h2>
+<table>{% for c in counts %}<tr><td>{{ c.category }}</td><td>{{ c.c }}</td></tr>{% else %}<tr><td>No data yet</td></tr>{% endfor %}</table>
+<h2>Recent requests</h2>
+<table><tr><th>Time</th><th>Text</th><th>Category</th><th>Severity</th><th>Area</th></tr>
+{% for r in recent %}<tr><td>{{ r.ts }}</td><td>{{ r.text }}</td><td>{{ r.category }}</td><td>{{ r.severity }}</td><td>{{ r.area }}</td></tr>{% endfor %}</table>
+<p><a href="/">Back to app</a></p>
+</main></body></html>
